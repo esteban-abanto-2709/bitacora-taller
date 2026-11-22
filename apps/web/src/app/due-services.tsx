@@ -8,7 +8,12 @@ import {
 } from "@/lib/alerts";
 import { formatDate, formatKm } from "@/lib/mileage";
 
-function detail(service: DueService, status: DueStatus) {
+export const STATUS_CARD = {
+  overdue: "border-destructive/30 bg-destructive/5",
+  upcoming: "border-blue-200 bg-blue-50",
+};
+
+export function detail(service: DueService, status: DueStatus) {
   const { due_km, due_on, current_km } = service;
   if (status === "overdue") {
     return due_km !== null && current_km >= due_km
@@ -47,10 +52,6 @@ export async function DueServices() {
       icon: <Clock className="text-blue-600" />,
     },
   ];
-  const card = {
-    overdue: "border-destructive/30 bg-destructive/5",
-    upcoming: "border-blue-200 bg-blue-50",
-  };
 
   return (
     <section className="flex flex-col gap-4">
@@ -67,7 +68,7 @@ export async function DueServices() {
               {rows.map(({ service }) => (
                 <li
                   key={`${service.vehicle_id}-${service.service_type_id}`}
-                  className={`rounded-lg border ${card[status]}`}
+                  className={`rounded-lg border ${STATUS_CARD[status]}`}
                 >
                   <Link
                     href={`/autos/${service.vehicle_id}`}
