@@ -12,6 +12,9 @@ Summary in ≤2 lines of what was done.
 
 ---
 
+## [TD-002] Default 404 page in English (2026-11-22 17:45)
+Spanish `not-found.tsx` and `error.tsx` with a way back to the vehicle list (part of RM-007).
+
 ## [RM-005] Due-service alerts (2026-11-18 11:32)
 Default km/month intervals per service type with per-vehicle overrides on `/autos/[id]/intervalos`; the `vehicle_service_due` view computes when each service is due.
 Home lists overdue and upcoming services (1,000 km or 30 days ahead) for types the vehicle already had.

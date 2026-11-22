@@ -84,5 +84,5 @@ export async function saveIntervals(
 
   revalidatePath(`/autos/${vehicleId}`);
   revalidatePath("/");
-  redirect(`/autos/${vehicleId}`);
+  redirect(`/autos/${vehicleId}?aviso=intervalos-guardados`);
 }

@@ -82,7 +82,7 @@ export async function createMaintenance(
   }
 
   revalidatePath(`/autos/${vehicleId}`);
-  redirect(`/autos/${vehicleId}`);
+  redirect(`/autos/${vehicleId}?aviso=mantenimiento-creado`);
 }
 
 export async function updateMaintenance(
@@ -111,7 +111,7 @@ export async function updateMaintenance(
   }
 
   revalidatePath(`/autos/${vehicleId}`);
-  redirect(`/autos/${vehicleId}`);
+  redirect(`/autos/${vehicleId}?aviso=mantenimiento-actualizado`);
 }
 
 export async function deleteMaintenance(vehicleId: string, recordId: string) {
@@ -124,5 +124,5 @@ export async function deleteMaintenance(vehicleId: string, recordId: string) {
   if (error) throw new Error("No se pudo borrar el mantenimiento.");
 
   revalidatePath(`/autos/${vehicleId}`);
-  redirect(`/autos/${vehicleId}`);
+  redirect(`/autos/${vehicleId}?aviso=mantenimiento-borrado`);
 }

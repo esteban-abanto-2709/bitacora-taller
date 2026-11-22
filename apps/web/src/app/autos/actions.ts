@@ -80,7 +80,7 @@ export async function createVehicle(
     if (readingError) redirect(`/autos/${vehicle.id}`);
   }
 
-  redirect("/");
+  redirect("/?aviso=auto-creado");
 }
 
 export async function updateVehicle(
@@ -96,5 +96,5 @@ export async function updateVehicle(
 
   if (error) return { error: saveError(error.code), values };
 
-  redirect(`/autos/${id}`);
+  redirect(`/autos/${id}?aviso=auto-actualizado`);
 }

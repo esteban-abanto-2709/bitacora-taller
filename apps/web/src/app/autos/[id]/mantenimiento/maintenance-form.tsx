@@ -37,7 +37,7 @@ export function MaintenanceForm({
           required
           key={v?.service_type_id}
           defaultValue={v?.service_type_id ?? ""}
-          className={`${fieldClass} h-9`}
+          className={`${fieldClass} h-11`}
         >
           <option value="" disabled>
             Elige un tipo

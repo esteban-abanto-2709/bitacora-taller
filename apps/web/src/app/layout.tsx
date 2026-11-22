@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Suspense } from "react";
+import { Toaster } from "sonner";
 import { cn } from "@/lib/utils";
+import { Flash } from "@/components/flash";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -36,8 +39,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         geistMono.variable,
       )}
     >
-      <body className="min-h-full flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+      <body className="min-h-full tabular-nums flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
         {children}
+        <Suspense fallback={null}>
+          <Flash />
+        </Suspense>
+        <Toaster position="top-center" richColors />
       </body>
     </html>
   );
