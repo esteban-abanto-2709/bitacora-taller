@@ -19,8 +19,10 @@ async function Body({
   return (
     <>
       {!q && <DueServices />}
+      <h2 className="text-lg font-semibold">Autos</h2>
       <form>
         <Input
+          enterKeyHint="search"
           name="q"
           type="search"
           placeholder="Buscar por placa"

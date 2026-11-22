@@ -44,9 +44,13 @@ export async function DueServices() {
     {
       status: "upcoming" as const,
       title: "Próximos",
-      icon: <Clock className="text-muted-foreground" />,
+      icon: <Clock className="text-blue-600" />,
     },
   ];
+  const card = {
+    overdue: "border-destructive/30 bg-destructive/5",
+    upcoming: "border-blue-200 bg-blue-50",
+  };
 
   return (
     <section className="flex flex-col gap-4">
@@ -57,13 +61,13 @@ export async function DueServices() {
           <div key={status} className="flex flex-col gap-2">
             <h2 className="flex items-center gap-2 text-lg font-semibold">
               {icon}
-              {title}
+              {title} · {rows.length}
             </h2>
             <ul className="flex flex-col gap-2">
               {rows.map(({ service }) => (
                 <li
                   key={`${service.vehicle_id}-${service.service_type_id}`}
-                  className="rounded-lg border bg-card"
+                  className={`rounded-lg border ${card[status]}`}
                 >
                   <Link
                     href={`/autos/${service.vehicle_id}`}

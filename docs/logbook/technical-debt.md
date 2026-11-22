@@ -21,3 +21,11 @@ and is deleted from here.
 - **Future impact:** slower feedback while developing; easy to test stale code by mistake.
 - **Suggestion:** try Docker Desktop synchronized file shares; `watchOptions.pollIntervalMs` only as a last resort.
 - **Date:** 2026-11-15 · **Status:** Open
+
+## [TD-003] Home reads the whole odometer history
+- **Location:** `apps/web/src/app/vehicle-list.tsx`
+- **Risk:** 3/10
+- **Problem:** to show each car's current km, the vehicle list fetches every row of `vehicle_odometer` and keeps the newest per vehicle in memory.
+- **Future impact:** home gets slower as readings and maintenance pile up over the years; irrelevant for one workshop's fleet today.
+- **Suggestion:** a `vehicle_current_km` view with `distinct on (vehicle_id)`, the same query `vehicle_service_due` already uses.
+- **Date:** 2026-11-22 · **Status:** Open
