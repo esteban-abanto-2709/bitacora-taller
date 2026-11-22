@@ -16,11 +16,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Bitácora Taller",
   description: "Control de mantenimiento de autos",
+  appleWebApp: { capable: true, title: "Bitácora", statusBarStyle: "default" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#ffffff",
 };
 
@@ -34,7 +36,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         geistMono.variable,
       )}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+        {children}
+      </body>
     </html>
   );
 }

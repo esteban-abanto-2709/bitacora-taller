@@ -13,9 +13,6 @@ Notify the mechanic with the app closed. Needs a scheduled job and web push; on 
 ## [WL-002] Google sign-in
 One tap from the phone instead of email and password. Needs an OAuth client in Google Cloud.
 
-## [WL-003] App icons for the PWA
-A logo and the 192/512 px icons so the app installs with its own icon on the home screen.
-
 ## [WL-004] Expense reports
 Spending per vehicle or per month, built from the optional maintenance cost.
 
