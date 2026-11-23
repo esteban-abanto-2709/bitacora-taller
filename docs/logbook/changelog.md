@@ -12,6 +12,10 @@ Summary in ≤2 lines of what was done.
 
 ---
 
+## [WL-006] Multi-workshop accounts (2026-11-22 21:06)
+Vehicles belong to a workshop; RLS limits cars, readings, maintenance and intervals to the account's workshop, with plates unique per workshop.
+Existing accounts and cars move to a "Pruebas" workshop; workshops and members are managed by SQL (README, "Accounts").
+
 ## [RM-007] Launch polish (2026-11-22 18:01)
 Amber identity with installable app icons, 44 px controls, save toasts, Spanish error pages, and a home list with status and current km.
 The vehicle detail now leads with its due services and "Nuevo mantenimiento", with call and WhatsApp buttons for the owner.

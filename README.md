@@ -63,8 +63,9 @@ You need Docker and a Supabase project.
    project's URL and publishable key.
 2. Run every file in `apps/web/supabase/migrations/`, in order, in the Supabase
    SQL Editor.
-3. In Supabase, turn off public sign-ups and create a user under
-   **Authentication → Users**.
+3. In Supabase, turn off public sign-ups, create a user under
+   **Authentication → Users** and assign it to a workshop (see
+   [Accounts](#accounts)).
 4. Start the app:
 
    ```bash
@@ -76,6 +77,30 @@ You need Docker and a Supabase project.
    own on Windows: run `docker compose restart web`.
 
 Checks, from `apps/web`: `pnpm lint`, `pnpm format:check` and `pnpm build`.
+
+## Accounts
+
+Each account belongs to one workshop and only sees that workshop's cars;
+accounts in the same workshop share everything. Running
+`0005_workshops.sql` puts every existing account and car in a workshop called
+"Pruebas".
+
+To add a workshop, run in the SQL Editor and copy the returned id:
+
+```sql
+insert into public.workshops (name) values ('Taller de Frank') returning id;
+```
+
+To assign an account to a workshop (or move it to another one), after
+creating the user under **Authentication → Users**:
+
+```sql
+insert into public.workshop_members (user_id, workshop_id)
+select id, '<workshop id>' from auth.users where email = 'name@example.com'
+on conflict (user_id) do update set workshop_id = excluded.workshop_id;
+```
+
+An account with no workshop sees no cars and cannot add any.
 
 ## License
 

@@ -18,6 +18,3 @@ Spending per vehicle or per month, built from the optional maintenance cost.
 
 ## [WL-005] Delete vehicles
 Left out of the MVP on purpose: deleting would take the history with it. Add only if the workshop asks, with confirmation.
-
-## [WL-006] Multi-workshop accounts
-Each workshop sees only its own cars, so other workshops could use the same deployment.

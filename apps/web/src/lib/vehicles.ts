@@ -2,6 +2,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export type Vehicle = {
   id: string;
+  workshop_id: string;
   plate: string;
   brand: string;
   model: string;

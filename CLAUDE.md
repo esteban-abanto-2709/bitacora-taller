@@ -50,8 +50,8 @@ siguiente paso es el hosting pago en AWS y lo del RUC 20 para el CV.
   `apps/web/supabase/migrations` (`0001_vehicles.sql`, …) que Esteban pega en
   el SQL Editor de Supabase, primero en dev y luego en prod. Los tipos de
   TypeScript se escriben a mano.
-- **Autos:** sin borrar en el MVP (solo editar). Placa única, guardada en
-  mayúsculas sin espacios ni guiones.
+- **Autos:** sin borrar en el MVP (solo editar). Placa única por taller,
+  guardada en mayúsculas sin espacios ni guiones.
 - **Kilometraje:** lecturas con fecha (por defecto hoy, nunca futura). El km
   actual es la lectura más reciente. Una lectura no puede ser menor que una
   anterior ni mayor que una posterior. Se corrige borrándola (con
@@ -62,8 +62,10 @@ siguiente paso es el hosting pago en AWS y lo del RUC 20 para el CV.
   borrar (con confirmación). El km es obligatorio y viene prellenado con el km
   actual. El km actual del auto es lo más reciente entre lecturas y
   mantenimientos, y la regla de "no menor que una anterior" mira ambos.
-- **Acceso:** un usuario por persona; todos ven los mismos autos. Sin
-  multi-empresa por ahora.
+- **Acceso:** cada cuenta pertenece a un solo taller (`workshop_members`) y
+  solo ve los autos de su taller; las cuentas del mismo taller comparten todo.
+  Los talleres y las asignaciones se crean por SQL (ver README, "Accounts");
+  no hay pantalla para administrarlos.
 
 ## Plan macro
 
