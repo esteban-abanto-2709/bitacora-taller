@@ -12,6 +12,9 @@ Summary in ≤2 lines of what was done.
 
 ---
 
+## [RM-008] Show the signed-in account (2026-11-22 21:10)
+Home shows the signed-in email and its workshop under the header, or "Sin taller" for an account not assigned yet.
+
 ## [WL-006] Multi-workshop accounts (2026-11-22 21:06)
 Vehicles belong to a workshop; RLS limits cars, readings, maintenance and intervals to the account's workshop, with plates unique per workshop.
 Existing accounts and cars move to a "Pruebas" workshop; workshops and members are managed by SQL (README, "Accounts").

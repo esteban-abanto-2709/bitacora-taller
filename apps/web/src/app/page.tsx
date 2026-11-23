@@ -5,6 +5,7 @@ import { Brand } from "@/components/brand";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { logout } from "./login/actions";
+import { AccountInfo } from "./account-info";
 import { DueServices } from "./due-services";
 import { VehicleList } from "./vehicle-list";
 
@@ -18,6 +19,7 @@ async function Body({
 
   return (
     <>
+      <AccountInfo />
       {!q && <DueServices />}
       <h2 className="text-lg font-semibold">Autos</h2>
       <form>
