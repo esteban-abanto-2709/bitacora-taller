@@ -18,3 +18,6 @@ Spending per vehicle or per month, built from the optional maintenance cost.
 
 ## [WL-005] Delete vehicles
 Left out of the MVP on purpose: deleting would take the history with it. Add only if the workshop asks, with confirmation.
+
+## [WL-007] Account screen
+Let a user rename their workshop and change their email from the app. Renaming needs a role on `workshop_members` (who may rename) plus an update policy; self-service email change needs custom SMTP, since Supabase's default mailer only delivers to the project team. Until then both are done by SQL (see README, "Accounts").
